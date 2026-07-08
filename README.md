@@ -4,7 +4,7 @@ An AI listing assistant for real-estate agencies, built as a working demo around
 
 The business case is simple: buyers ask the same questions at all hours — *"Do you have a 2-bed under $450k?"*, *"Anything with a garden?"* — and every unanswered question is a lead that cools off. PropChat AI answers buyer questions 24/7 **from your own listing data**: it only knows the agency's actual inventory, recommends matching properties, and never invents listings.
 
-**Live demo:** _deploying — link coming soon_
+**Live demo:** https://propchat-ai.vercel.app
 
 ## Features
 
