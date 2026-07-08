@@ -1,65 +1,91 @@
-import Image from "next/image";
+import Chat from "@/components/Chat";
+import ListingCard from "@/components/ListingCard";
+import { listings } from "@/lib/listings";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <header className="site-header">
+        <div className="shell site-header__inner">
+          <p className="wordmark">
+            PropChat&nbsp;<span className="wordmark__ai">AI</span>
+          </p>
+          <p className="site-header__pitch">
+            AI assistant that turns property listings into conversations
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main>
+        <section className="hero shell">
+          <div className="hero__copy">
+            <p className="eyebrow">Northgate Realty · Austin, TX</p>
+            <h1 className="hero__title">
+              Every buyer question,
+              <br />
+              answered from <em>your</em> listings.
+            </h1>
+            <p className="hero__sub">
+              PropChat AI reads the agency&apos;s live inventory — 15 homes,
+              from a $289k Rainey Street micro-loft to a $1.5m Lake Austin
+              retreat — and answers like your best agent would. Try it on the
+              right: ask about budgets, bedrooms, gardens, or views.
+            </p>
+            <dl className="hero__facts">
+              <div>
+                <dt>Listings on file</dt>
+                <dd>15</dd>
+              </div>
+              <div>
+                <dt>Price range</dt>
+                <dd>$289k – $1.5m</dd>
+              </div>
+              <div>
+                <dt>Availability</dt>
+                <dd>24/7</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="hero__chat">
+            <Chat />
+          </div>
+        </section>
+
+        <section className="portfolio shell" aria-labelledby="portfolio-title">
+          <div className="portfolio__head">
+            <h2 id="portfolio-title">The portfolio</h2>
+            <p>
+              The exact data the assistant works from — nothing more, nothing
+              invented.
+            </p>
+          </div>
+          <div className="portfolio__grid">
+            {listings.map((listing) => (
+              <ListingCard key={listing.id} listing={listing} />
+            ))}
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="site-footer">
+        <div className="shell">
+          <p>
+            Built by{" "}
+            <a
+              href="https://github.com/Ruzzyferr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ruzzyferr
+            </a>{" "}
+            — full-stack &amp; AI integration developer
+          </p>
+          <p className="site-footer__fine">
+            Demo project. Northgate Realty is a fictional agency; listings are
+            sample data.
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }
