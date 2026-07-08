@@ -170,6 +170,7 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
+    console.error("gemini: GEMINI_API_KEY is not set at runtime");
     return NextResponse.json(mockResponse(lastUser.content));
   }
 
@@ -179,7 +180,8 @@ export async function POST(request: Request) {
       response = await callGemini(FALLBACK_MODEL, apiKey, messages);
     }
     if (!response.ok) {
-      throw new Error(`Gemini responded with ${response.status}`);
+      const errBody = await response.text().catch(() => "");
+      throw new Error(`Gemini responded with ${response.status}: ${errBody.slice(0, 500)}`);
     }
 
     const data = await response.json();
@@ -200,8 +202,9 @@ export async function POST(request: Request) {
       mock: false,
     };
     return NextResponse.json(payload);
-  } catch {
+  } catch (err) {
     // Quota, timeout, network, malformed JSON — the demo must never break.
+    console.error("gemini call failed:", err instanceof Error ? err.message : err);
     return NextResponse.json(mockResponse(lastUser.content));
   }
 }
